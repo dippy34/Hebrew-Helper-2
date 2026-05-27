@@ -1,0 +1,33 @@
+Build a Hebrew alphabet learning web app using React (Vite). The app drills the user on all 22 Hebrew letters using a spaced-repetition mechanic.
+Core mechanic:
+
+Start with 2 letters in the active pool
+Quiz the user repeatedly between those letters
+Each letter has a mastery counter (target: 4 correct answers)
+Getting a question right adds a dot to that letter; getting it wrong removes one
+Once every letter in the active pool hits 4 dots, show a "New Letter Unlocked" overlay and add the next letter to the pool
+When a new letter is added, reset all mastery counts to zero so the user re-proves everything including old letters
+Weighted question picking — letters with fewer correct answers get asked more often
+Continue until all 22 letters are mastered
+
+Letters (in order):
+א Alef (silent), ב Bet (B/V), ג Gimel (G), ד Dalet (D), ה He (H), ו Vav (V), ז Zayin (Z), ח Chet (Ch), ט Tet (T), י Yod (Y), כ Kaf (K/Kh), ל Lamed (L), מ Mem (M), נ Nun (N), ס Samech (S), ע Ayin (silent), פ Peh (P/F), צ Tsadeh (Ts), ק Qof (Q), ר Resh (R), ש Shin (Sh/S), ת Tav (T)
+Two input modes (toggle between them):
+
+Click mode — show all active letters as buttons, user clicks the correct one. Buttons show name + sound. After answering: correct button goes green, wrong goes red, rest dim out.
+Type mode — text input, user types the letter name. Show a live autocomplete dropdown filtered to active letters as they type. Arrow keys navigate the list, Enter confirms. If no exact match on Enter, submit the highlighted autocomplete item. Input auto-focuses on every new question. Wrong answer shows ✗ typed → correct: Name in red.
+
+UI details:
+
+Dark parchment theme: background #0c0a08, gold accents (#d4a017, #e8c060), deep brown borders
+Google Fonts: Cinzel (headers/labels) + Crimson Pro (body)
+Subtle gold grid overlay (fixed, pointer-events none)
+Top: Hebrew title האלפבית + English title
+Progress bar showing letters unlocked out of 22
+Active letter pips row: each letter shows its Hebrew character + a row of 4 dots filling up as mastery increases (gold glow when filled)
+Question card: large Hebrew character centered, card border flashes green/wrong on answer — do NOT show the sound on the question card (it gives away the answer)
+Feedback line below input: "Correct! ✓" in green or "That's X (sound)" in red
+Level-up overlay (dark backdrop): shows 🔓, "New Letter Unlocked", the new character large, its name and sound, and a "LET'S GO →" button
+Completion screen: 🏆, score, accuracy %, restart button
+
+No libraries beyond React — pure CSS-in-JS (template literal injected via a style tag).

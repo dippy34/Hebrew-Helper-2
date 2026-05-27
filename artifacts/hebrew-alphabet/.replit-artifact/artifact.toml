@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Hebrew Alphabet Learning App"
+version = "1.0.0"
+id = "artifacts/hebrew-alphabet"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21710
+
+[services.development]
+run = "pnpm --filter @workspace/hebrew-alphabet run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/hebrew-alphabet", "run", "build" ]
+publicDir = "artifacts/hebrew-alphabet/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21710"
+BASE_PATH = "/"
