@@ -197,7 +197,7 @@ function App() {
 
   const resetGame = useCallback((newPoolSize: number) => {
     const freshMastery = new Array(22).fill(0);
-    const startCount = Math.min(2, newPoolSize);
+    const startCount = newPoolSize;
     setPoolSize(newPoolSize);
     setActiveCount(startCount);
     setMastery(freshMastery);
