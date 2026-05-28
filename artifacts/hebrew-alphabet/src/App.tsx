@@ -85,7 +85,7 @@ function App() {
     const count = currentActive ?? activeCountRef.current;
     const prevIdx = currentIdx ?? currentQuestionIdxRef.current;
 
-    const weights = Array.from({ length: count }, (_, i) => Math.max(1, 4 - m[i]));
+    const weights = Array.from({ length: count }, (_, i) => m[i] >= 4 ? 0 : Math.max(1, 4 - m[i]));
     const totalWeight = weights.reduce((a, b) => a + b, 0);
     let random = Math.random() * totalWeight;
     let selectedIdx = 0;
