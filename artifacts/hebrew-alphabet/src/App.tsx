@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import VowelSection from './VowelSection';
 
 const LETTERS = [
   { char: 'א', name: 'Alef', sound: '(silent)' },
@@ -44,6 +45,7 @@ function buildChoices(correctIdx: number, activeCount: number, choiceCount: numb
 }
 
 function App() {
+  const [section, setSection] = useState<'alphabet' | 'vowels'>('alphabet');
   const [poolSize, setPoolSize] = useState(22);
   const [activeCount, setActiveCount] = useState(2);
   const [mastery, setMastery] = useState<number[]>(new Array(22).fill(0));
@@ -290,14 +292,45 @@ function App() {
     <div className="min-h-screen w-full relative bg-background text-foreground flex flex-col">
       <div className="absolute inset-0 bg-grid-gold pointer-events-none z-0" />
 
+      {/* Site header + section nav */}
+      <div className="z-10 pt-5 pb-0 text-center">
+        <h1 className="text-3xl sm:text-4xl font-heading font-bold text-primary tracking-wider">
+          &#x05D4;&#x05D0;&#x05DC;&#x05E4;&#x05D1;&#x05D9;&#x05EA;
+        </h1>
+        <h2 className="text-base sm:text-lg font-heading text-muted-foreground mt-1 tracking-widest uppercase mb-4">
+          The Hebrew Alphabet
+        </h2>
+        {/* Section tabs */}
+        <div className="flex justify-center mb-0">
+          <div className="flex border-b border-card-border w-full max-w-2xl">
+            <button
+              onClick={() => setSection('alphabet')}
+              data-testid="section-alphabet"
+              className={`flex-1 py-2.5 font-heading font-semibold text-sm tracking-widest uppercase transition-colors border-b-2 -mb-px ${section === 'alphabet' ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>
+              Alphabet Drill
+            </button>
+            <button
+              onClick={() => setSection('vowels')}
+              data-testid="section-vowels"
+              className={`flex-1 py-2.5 font-heading font-semibold text-sm tracking-widest uppercase transition-colors border-b-2 -mb-px ${section === 'vowels' ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground'}`}>
+              Vowel Reading
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Vowel section */}
+      {section === 'vowels' && (
+        <div className="z-10 flex-1 flex flex-col">
+          <VowelSection />
+        </div>
+      )}
+
+      {/* Alphabet drill section */}
+      {section === 'alphabet' && (
       <main className="z-10 flex-1 flex flex-col max-w-3xl w-full mx-auto p-4 sm:p-6 pb-20">
-        <header className="text-center mb-5 mt-4">
-          <h1 className="text-3xl sm:text-4xl font-heading font-bold text-primary tracking-wider">
-            &#x05D4;&#x05D0;&#x05DC;&#x05E4;&#x05D1;&#x05D9;&#x05EA;
-          </h1>
-          <h2 className="text-base sm:text-lg font-heading text-muted-foreground mt-1 tracking-widest uppercase">
-            The Hebrew Alphabet
-          </h2>
+        <header className="sr-only">
+          <h1>Alphabet Drill</h1>
         </header>
 
         {/* Pool size selector */}
@@ -463,6 +496,7 @@ function App() {
           </div>
         </div>
       </main>
+      )}
 
       {/* Level-up overlay */}
       {showLevelUp && (
