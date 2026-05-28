@@ -213,7 +213,16 @@ function App() {
   const autocompleteOptions = useMemo(() => {
     if (!typedText) return activeLetters.map((l, i) => ({ ...l, i }));
     const lower = typedText.toLowerCase();
-    return activeLetters.map((l, i) => ({ ...l, i })).filter(l => l.name.toLowerCase().includes(lower));
+    return activeLetters
+      .map((l, i) => ({ ...l, i }))
+      .filter(l => l.name.toLowerCase().includes(lower))
+      .sort((a, b) => {
+        const aStarts = a.name.toLowerCase().startsWith(lower);
+        const bStarts = b.name.toLowerCase().startsWith(lower);
+        if (aStarts && !bStarts) return -1;
+        if (!aStarts && bStarts) return 1;
+        return 0;
+      });
   }, [typedText, activeLetters]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
